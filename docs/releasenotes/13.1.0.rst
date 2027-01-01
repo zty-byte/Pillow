@@ -394,6 +394,14 @@ When drawing text on an RGB image in ``RGBA`` mode, the alpha of the ``fill``
 color was ignored and the text was drawn fully opaque. The text is now blended
 according to the alpha.
 
+Text measurements with a custom font mode
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Since Pillow 12.0.0, disabling antialiasing with :py:attr:`.ImageDraw.fontmode`
+could cause text to extend outside its measured bounding box.
+:py:meth:`.ImageDraw.textbbox`, :py:meth:`.ImageDraw.textlength` and multiline
+alignment now use the same font mode as drawing.
+
 ICC profiles without a model
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 

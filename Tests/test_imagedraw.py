@@ -1450,6 +1450,31 @@ def test_textsize_empty_string() -> None:
 
 
 @skip_unless_feature("freetype2")
+@pytest.mark.parametrize("mode, fontmode", [("L", "1"), ("1", "L")])
+def test_text_fontmode(mode: str, fontmode: str) -> None:
+    draw = ImageDraw.Draw(Image.new(mode, (W, H)))
+    draw.fontmode = fontmode
+    expected = ImageDraw.Draw(Image.new(fontmode, (W, H)))
+
+    text = "Hello, world"
+    assert draw.textbbox((0, 0), text) == expected.textbbox((0, 0), text)
+    assert draw.textlength(text) == expected.textlength(text)
+
+
+@skip_unless_feature("freetype2")
+def test_multiline_text_fontmode() -> None:
+    im = Image.new("L", (W, H))
+    draw = ImageDraw.Draw(im)
+    draw.fontmode = "1"
+    expected = Image.new("1", im.size)
+
+    text = "Hello, world\nHi"
+    draw.text((0, 0), text, fill=255, align="right")
+    ImageDraw.Draw(expected).text((0, 0), text, fill=255, align="right")
+    assert_image_equal(im, expected.convert("L"))
+
+
+@skip_unless_feature("freetype2")
 def test_textbbox_stroke() -> None:
     # Arrange
     im = Image.new("RGB", (W, H))

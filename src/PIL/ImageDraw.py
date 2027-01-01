@@ -618,6 +618,10 @@ class ImageDraw:
                     right[3] -= r + 1
                 self.draw.draw_rectangle(right, ink, 1)
 
+    def _get_text_mode(self, embedded_color: bool) -> str:
+        # ImageText needs the image mode to validate embedded color glyphs.
+        return self.mode if embedded_color else self.fontmode
+
     def text(
         self,
         xy: tuple[float, float],
@@ -643,7 +647,13 @@ class ImageDraw:
             if font is None:
                 font = self._getfont(kwargs.get("font_size"))
             image_text = ImageText.Text(
-                text, font, self.mode, spacing, direction, features, language
+                text,
+                font,
+                self._get_text_mode(embedded_color),
+                spacing,
+                direction,
+                features,
+                language,
             )
             if embedded_color:
                 image_text.embed_color()
@@ -786,7 +796,7 @@ class ImageDraw:
         image_text = ImageText.Text(
             text,
             font,
-            self.mode,
+            self._get_text_mode(embedded_color),
             direction=direction,
             features=features,
             language=language,
@@ -815,7 +825,13 @@ class ImageDraw:
         if font is None:
             font = self._getfont(font_size)
         image_text = ImageText.Text(
-            text, font, self.mode, spacing, direction, features, language
+            text,
+            font,
+            self._get_text_mode(embedded_color),
+            spacing,
+            direction,
+            features,
+            language,
         )
         if embedded_color:
             image_text.embed_color()
